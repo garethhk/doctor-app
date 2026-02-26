@@ -4,12 +4,15 @@ import 'package:line_icons/line_icons.dart';
 import '../size_confige.dart';
 
 class SearchField extends StatelessWidget {
-  SearchField({
-    Key key,
-  }) : super(key: key);
+  const SearchField({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final outlineBorder = OutlineInputBorder(
+      borderSide: BorderSide.none,
+      borderRadius: BorderRadius.circular(30),
+    );
+
     return Container(
       width: getRelativeWidth(0.88),
       child: Center(
@@ -22,11 +25,11 @@ class SearchField extends StatelessWidget {
               hintText: "Search Doctor",
               hintStyle: TextStyle(
                 fontSize: getRelativeWidth(0.046),
-                color: Colors.blueGrey.withOpacity(0.9),
+                color: Colors.blueGrey.withAlpha(230),
               ),
               prefixIcon: Icon(
                 LineIcons.search,
-                color: Colors.blueGrey.withOpacity(0.9),
+                color: Colors.blueGrey.withAlpha(230),
                 size: getRelativeWidth(0.065),
               ),
               suffixIcon: Padding(
@@ -34,7 +37,7 @@ class SearchField extends StatelessWidget {
                     EdgeInsets.symmetric(horizontal: getRelativeWidth(0.03)),
                 child: Container(
                   width: getRelativeWidth(0.26),
-                  height: getRelativeHeight(0.01),
+                  height: getRelativeHeight(0.05),
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
                         begin: Alignment.topCenter,
@@ -46,15 +49,21 @@ class SearchField extends StatelessWidget {
                     padding: EdgeInsets.symmetric(
                         horizontal: getRelativeWidth(0.025)),
                     child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      mainAxisSize: MainAxisSize.min,
+                      mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Text(
-                          "Filter",
-                          style: TextStyle(
-                              color: Colors.white,
-                              fontWeight: FontWeight.bold,
-                              fontSize: getRelativeWidth(0.04)),
+                        Flexible(
+                          child: Text(
+                            "Filter",
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                                color: Colors.white,
+                                fontWeight: FontWeight.bold,
+                                fontSize: getRelativeWidth(0.04)),
+                          ),
                         ),
+                        SizedBox(width: getRelativeWidth(0.01)),
                         Icon(
                           Icons.filter_list,
                           color: Colors.white,
@@ -65,6 +74,10 @@ class SearchField extends StatelessWidget {
                   ),
                 ),
               ),
+              suffixIconConstraints: BoxConstraints(
+                minWidth: getRelativeWidth(0.32),
+                minHeight: getRelativeHeight(0.05),
+              ),
               border: outlineBorder,
               enabledBorder: outlineBorder,
               focusedBorder: outlineBorder),
@@ -72,9 +85,4 @@ class SearchField extends StatelessWidget {
       ),
     );
   }
-
-  final outlineBorder = OutlineInputBorder(
-    borderSide: BorderSide.none,
-    borderRadius: BorderRadius.circular(30),
-  );
 }

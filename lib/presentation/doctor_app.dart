@@ -9,14 +9,18 @@ import 'appbar.dart';
 import 'categories_list.dart';
 
 class DoctorScreen extends StatefulWidget {
+  const DoctorScreen({super.key});
+
   @override
-  _DoctorScreenState createState() => _DoctorScreenState();
+  State<DoctorScreen> createState() => _DoctorScreenState();
 }
 
 class _DoctorScreenState extends State<DoctorScreen> {
   int _selectedIndex = 0;
   @override
   Widget build(BuildContext context) {
+    SizeConfig.initSize(context);
+
     return Scaffold(
       backgroundColor: kBackgroundColor,
       body: SafeArea(
@@ -24,15 +28,15 @@ class _DoctorScreenState extends State<DoctorScreen> {
           child: Column(
             children: [
               SizedBox(height: getRelativeHeight(0.025)),
-              DoctorAppBar(),
+              const DoctorAppBar(),
               SizedBox(height: getRelativeHeight(0.015)),
-              DoctorBanner(),
+              const DoctorBanner(),
               SizedBox(height: getRelativeHeight(0.005)),
-              SearchField(),
+              const SearchField(),
               SizedBox(height: getRelativeHeight(0.025)),
-              CategoriesList(),
+              const CategoriesList(),
               SizedBox(height: getRelativeHeight(0.01)),
-              DoctorsList()
+              const DoctorsList()
             ],
           ),
         ),

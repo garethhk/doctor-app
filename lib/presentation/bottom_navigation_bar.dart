@@ -8,13 +8,13 @@ class BottomNavigation extends StatelessWidget {
   final List<IconData> itemIcons;
   final IconData centerIcon;
   final int selectedIndex;
-  final Function(int) onItemPressed;
+  final ValueChanged<int> onItemPressed;
   const BottomNavigation({
-    Key key,
-    @required this.itemIcons,
-    @required this.centerIcon,
-    @required this.selectedIndex,
-    @required this.onItemPressed,
+    super.key,
+    required this.itemIcons,
+    required this.centerIcon,
+    required this.selectedIndex,
+    required this.onItemPressed,
   }) : assert(itemIcons.length != 3, "Item must equal 4");
 
   @override
@@ -112,7 +112,7 @@ class BottomNavigation extends StatelessWidget {
                       BoxShadow(
                         blurRadius: 25,
                         offset: Offset(0, 5),
-                        color: kPrimaryDarkColor.withOpacity(0.75),
+                        color: kPrimaryDarkColor.withAlpha(191),
                       )
                     ],
                     borderRadius: BorderRadius.all(Radius.circular(18)),

@@ -7,9 +7,7 @@ import '../constants.dart';
 import '../size_confige.dart';
 
 class DoctorsList extends StatelessWidget {
-  const DoctorsList({
-    Key key,
-  }) : super(key: key);
+  const DoctorsList({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -59,7 +57,7 @@ class DoctorsList extends StatelessWidget {
                                             border: Border.all(
                                                 width: 15,
                                                 color: circleColor
-                                                    .withOpacity(0.6)),
+                                                    .withAlpha(153)),
                                             shape: BoxShape.circle,
                                           ),
                                         ),
@@ -73,7 +71,7 @@ class DoctorsList extends StatelessWidget {
                                             border: Border.all(
                                                 width: 15,
                                                 color: circleColor
-                                                    .withOpacity(0.25)),
+                                                    .withAlpha(64)),
                                             shape: BoxShape.circle,
                                           ),
                                         ),
@@ -87,7 +85,7 @@ class DoctorsList extends StatelessWidget {
                                             border: Border.all(
                                                 width: 15,
                                                 color: circleColor
-                                                    .withOpacity(0.17)),
+                                                    .withAlpha(43)),
                                             shape: BoxShape.circle,
                                           ),
                                         ),
@@ -120,6 +118,8 @@ class DoctorsList extends StatelessWidget {
                               children: [
                                 Text(
                                   doctor.name,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
                                       fontWeight: FontWeight.bold,
                                       color: kHardTextColor,
@@ -128,8 +128,10 @@ class DoctorsList extends StatelessWidget {
                                 SizedBox(height: getRelativeHeight(0.005)),
                                 Text(
                                   doctor.speciality,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
-                                      color: Colors.black.withOpacity(0.8),
+                                      color: Colors.black.withAlpha(204),
                                       fontSize: getRelativeWidth(0.032)),
                                 ),
                                 SizedBox(height: getRelativeHeight(0.005)),
@@ -137,7 +139,7 @@ class DoctorsList extends StatelessWidget {
                                   children: [
                                     RatingBar.builder(
                                       unratedColor:
-                                          Colors.grey.withOpacity(0.5),
+                                          Colors.grey.withAlpha(128),
                                       itemSize: getRelativeWidth(0.035),
                                       initialRating:
                                           doctor.reviewScore.toDouble(),
@@ -155,12 +157,16 @@ class DoctorsList extends StatelessWidget {
                                       onRatingUpdate: (value) {},
                                     ),
                                     SizedBox(width: getRelativeWidth(0.01)),
-                                    Text(
-                                      "(${doctor.reviews} Reviews)",
-                                      style: TextStyle(
-                                          color: Colors.black.withOpacity(0.8),
-                                          fontSize: getRelativeWidth(0.022)),
-                                    )
+                                    Expanded(
+                                      child: Text(
+                                        "(${doctor.reviews} Reviews)",
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: TextStyle(
+                                            color: Colors.black.withAlpha(204),
+                                            fontSize: getRelativeWidth(0.022)),
+                                      ),
+                                    ),
                                   ],
                                 ),
                               ],

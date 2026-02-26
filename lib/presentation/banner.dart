@@ -4,9 +4,7 @@ import '../constants.dart';
 import '../size_confige.dart';
 
 class DoctorBanner extends StatelessWidget {
-  const DoctorBanner({
-    Key key,
-  }) : super(key: key);
+  const DoctorBanner({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -78,27 +76,31 @@ class DoctorBanner extends StatelessWidget {
                             children: [
                               Text(
                                 "Check Up COVID-19",
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
                                   color: Colors.white,
                                   fontWeight: FontWeight.bold,
                                   fontSize: getRelativeWidth(0.055),
                                 ),
                               ),
-                              SizedBox(height: getRelativeHeight(0.02)),
+                              SizedBox(height: getRelativeHeight(0.012)),
                               Row(
                                 children: [
                                   Flexible(
                                     child: Text(
                                       "Contains several list of questions to check your physical condition.",
+                                      maxLines: 2,
+                                      overflow: TextOverflow.ellipsis,
                                       style: TextStyle(
-                                          color: Colors.white.withOpacity(0.85),
+                                          color: Colors.white.withAlpha(217),
                                           fontSize: getRelativeWidth(0.033)),
                                     ),
                                   ),
                                   SizedBox(width: getRelativeWidth(0.03)),
                                   Container(
                                     decoration: BoxDecoration(
-                                        color: Colors.white.withOpacity(0.2),
+                                        color: Colors.white.withAlpha(51),
                                         borderRadius:
                                             BorderRadius.circular(15)),
                                     padding:

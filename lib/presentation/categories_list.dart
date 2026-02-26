@@ -5,9 +5,7 @@ import '../constants.dart';
 import '../size_confige.dart';
 
 class CategoriesList extends StatelessWidget {
-  const CategoriesList({
-    Key key,
-  }) : super(key: key);
+  const CategoriesList({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -66,7 +64,7 @@ class CategoriesList extends StatelessWidget {
                             Text(
                               category.doctorsNumber.toString() + " doctors",
                               style: TextStyle(
-                                  color: Colors.black.withOpacity(0.48),
+                                  color: Colors.black.withAlpha(122),
                                   fontSize: getRelativeWidth(0.03)),
                             ),
                           ],
